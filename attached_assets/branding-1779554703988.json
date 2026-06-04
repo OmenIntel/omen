@@ -1,0 +1,142 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Inter",
+      "role": "body"
+    },
+    {
+      "family": "Space Grotesk",
+      "role": "heading"
+    },
+    {
+      "family": "JetBrains Mono",
+      "role": "monospace"
+    }
+  ],
+  "colors": {
+    "primary": "#6A615B",
+    "accent": "#F77200",
+    "background": "#FDFBFA",
+    "textPrimary": "#15110D",
+    "link": "#F77200"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Inter",
+      "heading": "Space Grotesk"
+    },
+    "fontStacks": {
+      "heading": [
+        "Inter",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "body": [
+        "Inter",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Inter",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "18px",
+      "h2": "67.5px",
+      "body": "20.25px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 8,
+    "borderRadius": "0px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#15110D",
+      "textColor": "#FDFBFA",
+      "borderRadius": "7px",
+      "borderRadiusCorners": {
+        "topLeft": "7px",
+        "topRight": "7px",
+        "bottomRight": "7px",
+        "bottomLeft": "7px"
+      },
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.4) 0px 10px 30px -10px"
+    },
+    "buttonSecondary": {
+      "background": "#FDFBFA",
+      "textColor": "#15110D",
+      "borderColor": "#B7B5B3",
+      "borderRadius": "7px",
+      "borderRadiusCorners": {
+        "topLeft": "7px",
+        "topRight": "7px",
+        "bottomRight": "7px",
+        "bottomLeft": "7px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://dreamweaver-express.lovable.app/assets/omen-logo-DFOj3NHA.png",
+    "favicon": null,
+    "ogImage": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1a0ebe47-9674-47fa-925b-b2c63b926d2e/id-preview-1dbfa8e4--f30f301a-6749-42a9-b610-6ba03b3feafb.lovable.app-1778935581754.png",
+    "logoHref": "File saved at: attached_assets/logoHref.html",
+    "logoAlt": "OMEN"
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Selected #0 because it is located in the header, is visible, and links to the homepage, which are strong indicators of a primary brand logo.",
+    "confidence": 0.95,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 1,
+      "text": "Request Early Access→",
+      "reasoning": "Button #1 has a dark background with contrasting text, making it stand out as a primary CTA. The text 'Request Early Access→' is action-oriented, indicating a strong call to action."
+    },
+    "secondary": {
+      "index": 0,
+      "text": "Join Private Beta",
+      "reasoning": "Button #0 has a lighter background and less prominent text, making it suitable as a secondary option. It offers a less immediate action with 'Join Private Beta'."
+    },
+    "confidence": 0.9
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "medium",
+    "targetAudience": "crypto professionals and developers"
+  },
+  "designSystem": {
+    "framework": "tailwind",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.9,
+    "colors": 0.9,
+    "overall": 0.9
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 0,
+        "selectedLogoReasoning": "Selected #0 because it is located in the header, is visible, and links to the homepage, which are strong indicators of a primary brand logo.",
+        "confidence": 0.95
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

@@ -1,0 +1,402 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Web3 Security AI - Smart contract vulnerability detection using Venice AI and Forta Network
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: chat
+    description: Conversational security analysis
+  - name: analysis
+    description: Smart contract security analysis
+  - name: alerts
+    description: Forta Network threat alerts
+  - name: history
+    description: Analysis history
+  - name: stats
+    description: Dashboard statistics
+
+paths:
+  /chat:
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to the security AI assistant
+      description: Conversational interface for smart contract security analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /analysis:
+    post:
+      operationId: analyzeContract
+      tags: [analysis]
+      summary: Analyze a smart contract for vulnerabilities
+      description: Submits a smart contract address or source code for AI-powered security analysis using Venice AI + Forta data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisInput"
+      responses:
+        "201":
+          description: Analysis created and running
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+    get:
+      operationId: listAnalyses
+      tags: [history]
+      summary: List all analyses
+      description: Returns all past security analyses
+      responses:
+        "200":
+          description: List of analyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Analysis"
+
+  /analysis/{id}:
+    get:
+      operationId: getAnalysis
+      tags: [analysis]
+      summary: Get a specific analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Analysis details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /alerts:
+    get:
+      operationId: getFortaAlerts
+      tags: [alerts]
+      summary: Fetch recent Forta Network threat alerts
+      description: Fetches real-time Web3 threat alerts from Forta Network GraphQL API
+      parameters:
+        - name: address
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter alerts by contract address
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Max number of alerts to return (default 20)
+      responses:
+        "200":
+          description: List of Forta alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FortaAlert"
+
+  /stats:
+    get:
+      operationId: getDashboardStats
+      tags: [stats]
+      summary: Get dashboard statistics
+      description: Returns aggregated stats about analyses performed
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /stats/severity-breakdown:
+    get:
+      operationId: getSeverityBreakdown
+      tags: [stats]
+      summary: Get vulnerability severity breakdown
+      description: Returns count of vulnerabilities by severity level across all analyses
+      responses:
+        "200":
+          description: Severity breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SeverityCount"
+
+  /stats/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent analysis activity
+      description: Returns the last 10 analyses for the activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Analysis"
+
+components:
+  schemas:
+    ChatMessage:
+      type: object
+      required:
+        - role
+        - content
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+
+    ChatRequest:
+      type: object
+      required:
+        - messages
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+
+    ChatResponse:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+          description: Markdown-formatted AI response
+        analysisId:
+          type: ["integer", "null"]
+          description: ID of a created analysis if one was triggered
+        detectedAddress:
+          type: ["string", "null"]
+          description: Contract address detected in the message
+        detectedNetwork:
+          type: ["string", "null"]
+          description: Network detected in the message
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    AnalysisInput:
+      type: object
+      required:
+        - contractAddress
+        - network
+      properties:
+        contractAddress:
+          type: string
+          description: The smart contract address on Base or other EVM chain
+        network:
+          type: string
+          description: The blockchain network (e.g. base, ethereum, polygon)
+        sourceCode:
+          type: ["string", "null"]
+          description: Optional Solidity source code to analyze directly
+
+    Vulnerability:
+      type: object
+      required:
+        - title
+        - severity
+        - description
+        - recommendation
+      properties:
+        title:
+          type: string
+        severity:
+          type: string
+          enum: [critical, high, medium, low, info]
+        description:
+          type: string
+        recommendation:
+          type: string
+        lineNumber:
+          type: ["integer", "null"]
+
+    Analysis:
+      type: object
+      required:
+        - id
+        - contractAddress
+        - network
+        - status
+        - createdAt
+      properties:
+        id:
+          type: integer
+        contractAddress:
+          type: string
+        network:
+          type: string
+        status:
+          type: string
+          enum: [pending, running, completed, failed]
+        sourceCode:
+          type: ["string", "null"]
+        vulnerabilities:
+          type: ["array", "null"]
+          items:
+            $ref: "#/components/schemas/Vulnerability"
+        summary:
+          type: ["string", "null"]
+          description: AI-generated security summary
+        riskScore:
+          type: ["integer", "null"]
+          description: Overall risk score 0-100
+        fortaAlertsCount:
+          type: ["integer", "null"]
+          description: Number of related Forta alerts found
+        createdAt:
+          type: string
+        completedAt:
+          type: ["string", "null"]
+
+    FortaAlert:
+      type: object
+      required:
+        - alertId
+        - name
+        - severity
+        - protocol
+        - createdAt
+      properties:
+        alertId:
+          type: string
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        severity:
+          type: string
+        protocol:
+          type: ["string", "null"]
+        addresses:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        txHash:
+          type: ["string", "null"]
+        exploits:
+          type: array
+          items:
+            type: string
+
+    DashboardStats:
+      type: object
+      required:
+        - totalAnalyses
+        - completedAnalyses
+        - totalVulnerabilities
+        - criticalVulnerabilities
+        - averageRiskScore
+        - fortaAlertsMonitored
+      properties:
+        totalAnalyses:
+          type: integer
+        completedAnalyses:
+          type: integer
+        totalVulnerabilities:
+          type: integer
+        criticalVulnerabilities:
+          type: integer
+        averageRiskScore:
+          type: number
+        fortaAlertsMonitored:
+          type: integer
+
+    SeverityCount:
+      type: object
+      required:
+        - severity
+        - count
+      properties:
+        severity:
+          type: string
+        count:
+          type: integer

@@ -1,0 +1,8 @@
+[build]
+builder = "NIXPACKS"
+
+[build.env]
+NIXPACKS_BUILD_CMD = "pnpm install --no-frozen-lockfile && cd artifacts/api-server && pnpm run build"
+
+[deploy]
+startCommand = "node --enable-source-maps artifacts/api-server/dist/index.mjs"
